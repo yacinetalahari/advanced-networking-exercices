@@ -1,0 +1,81 @@
+🧩 Partie 02 – Configuration des interfaces Ethernet du routeur
+⚙️ Step 1: Setup
+
+Add 2 PCs + 1 Router in Packet Tracer
+
+Connect:
+
+PC1 → Router (G0/0/0) using copper crossover
+
+PC2 → Router (G0/0/1) using copper crossover
+
+PC2 → Router (Console) using console cable (for configuration)
+
+🧠 Console cable = to access router CLI from PC2.
+
+💻 Step 2: Access router
+
+From PC2 → Desktop → Terminal, CLI will open.
+Then enter:
+
+Router> enable
+Router#
+
+⚙️ Step 3: Go to configuration mode
+Router# configure terminal
+Router(config)#
+
+🌐 Step 4: Configure interfaces
+
+Interface for PC1
+
+Router(config)# interface gigabitEthernet0/0/0
+Router(config-if)# ip address 192.168.1.254 255.255.255.0
+Router(config-if)# no shutdown
+Router(config-if)# exit
+
+
+Interface for PC2
+
+Router(config)# interface gigabitEthernet0/0/1
+Router(config-if)# ip address 10.0.0.254 255.0.0.0
+Router(config-if)# no shutdown
+Router(config-if)# exit
+
+
+✅ Router interfaces now have:
+
+G0/0/0 → 192.168.1.254
+
+G0/0/1 → 10.0.0.254
+
+💾 Step 5: Save configuration
+Router# write
+
+💻 Step 6: Configure PCs
+
+PC1
+
+IP: 192.168.1.1
+
+Mask: 255.255.255.0
+
+Gateway: 192.168.1.254
+
+PC2
+
+IP: 10.0.0.1
+
+Mask: 255.0.0.0
+
+Gateway: 10.0.0.254
+
+🧠 Step 7: Test connection
+
+From PC1:
+
+ping 192.168.1.254   → router side (must reply)
+ping 10.0.0.1        → PC2 (through router)
+
+
+✅ If all pings reply = configuration successful!
